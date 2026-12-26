@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UAMS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f3f6f4;color:#1c2b26}
+button{background:#1f5c4a;color:#fff;border:0;border-radius:6px;padding:9px 14px;cursor:pointer}
+input,select{padding:8px;border:1px solid #bfd0c8;border-radius:6px;min-width:150px}
+#login{max-width:340px;margin:12vh auto;background:#fff;padding:28px;border-radius:14px;box-shadow:0 8px 30px #0002}
+#login input,#login button{width:100%;margin-top:12px}
+#app{display:none;min-height:100vh}
+aside{width:210px;background:#16382e;color:#fff;padding:18px;flex-shrink:0}
+aside button{display:block;width:100%;text-align:left;background:none;margin-top:4px}
+aside button.on{background:#2f7a63}
+main{flex:1;padding:24px;overflow-x:auto}
+.cards{display:flex;flex-wrap:wrap;gap:14px}
+.card{background:#fff;border-left:5px solid #1f5c4a;border-radius:10px;padding:16px 24px;min-width:160px}
+.card b{display:block;font-size:30px}
+form.add{background:#fff;border-radius:10px;padding:14px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{padding:10px;text-align:left;border-bottom:1px solid #e1e9e5;font-size:14px}th{background:#dcebe4}
+#msg{position:fixed;right:20px;bottom:20px;background:#16382e;color:#fff;padding:12px 18px;border-radius:8px;display:none}
+/* Visual polish */
+body{background:linear-gradient(135deg,#eef7f3,#e8f0fb 55%,#f7f0fb);background-attachment:fixed}
+#login{animation:up .6s ease;border-top:6px solid #2f9e7a;box-shadow:0 20px 50px #16382e33}
+h1{color:#16382e;animation:up .4s ease}
+aside{background:linear-gradient(180deg,#0f2e25,#1f6b55 60%,#24557a);box-shadow:4px 0 18px #0003}
+aside button{box-shadow:none;transition:.25s}
+aside button:hover{background:#ffffff22;transform:translateX(6px)}
+aside button.on{background:linear-gradient(90deg,#34b48a,#2f86a6);box-shadow:0 4px 12px #0004}
+button{background:linear-gradient(135deg,#1f7a5c,#2a7f9e);box-shadow:0 3px 8px #1f5c4a44;transition:.2s}
+main button:hover,#login button:hover{transform:translateY(-2px);box-shadow:0 8px 16px #1f5c4a55}
+input,select{transition:.2s}
+input:focus,select:focus{outline:0;border-color:#2f9e7a;box-shadow:0 0 0 3px #2f9e7a33}
+.card{color:#fff;border:0;border-radius:16px;box-shadow:0 10px 22px #0002;animation:up .5s ease both;transition:.25s}
+.card:nth-child(1){background:linear-gradient(135deg,#1f9d72,#14665a)}
+.card:nth-child(2){background:linear-gradient(135deg,#3b82d6,#2853a0);animation-delay:.08s}
+.card:nth-child(3){background:linear-gradient(135deg,#8b5fd1,#5b3a9e);animation-delay:.16s}
+.card:nth-child(4){background:linear-gradient(135deg,#e0913a,#b9641f);animation-delay:.24s}
+.card:nth-child(5){background:linear-gradient(135deg,#dc5a6e,#a83250);animation-delay:.32s}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 30px #0003}
+form.add,table{border-radius:14px;box-shadow:0 8px 22px #16382e1a;animation:up .45s ease}
+table{overflow:hidden}
+th{background:linear-gradient(90deg,#d5efe4,#dbe8fa)}
+tr{transition:background .2s}tr:hover td{background:#eef9f4}
+#msg{box-shadow:0 10px 25px #0005;animation:up .3s ease}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.search{margin-bottom:12px;width:280px;display:block}
+aside button[data-icon]::before{content:attr(data-icon);display:inline-block;width:28px}
+/* Split login */
+#login{position:relative;max-width:860px;width:92%;min-height:480px;margin:9vh auto;padding:70px 40px 40px 480px;overflow:hidden}
+#login::before{content:'Learn. Grow. Succeed.';position:absolute;top:0;left:0;bottom:0;width:440px;display:flex;align-items:flex-end;justify-content:center;padding:28px;color:#fff;font-size:22px;font-weight:600;text-shadow:0 2px 8px #000a;background:url('campus.jpg') center/cover,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20420%22%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%2280%22%20r%3D%2232%22%20fill%3D%22%23ffd978%22/%3E%3Crect%20x%3D%2260%22%20y%3D%22225%22%20width%3D%22280%22%20height%3D%22125%22%20fill%3D%22%23f4efe4%22/%3E%3Cpath%20d%3D%22M145%20225L205%20160L265%20225Z%22%20fill%3D%22%23c8553d%22/%3E%3Ccircle%20cx%3D%22205%22%20cy%3D%22200%22%20r%3D%2213%22%20fill%3D%22%23fff%22/%3E%3Cg%20fill%3D%22%232f6f9e%22%3E%3Crect%20x%3D%2280%22%20y%3D%22245%22%20width%3D%2222%22%20height%3D%2230%22%20rx%3D%223%22/%3E%3Crect%20x%3D%2280%22%20y%3D%22300%22%20width%3D%2222%22%20height%3D%2230%22%20rx%3D%223%22/%3E%3Crect%20x%3D%22125%22%20y%3D%22245%22%20width%3D%2222%22%20height%3D%2230%22%20rx%3D%223%22/%3E%3Crect%20x%3D%22125%22%20y%3D%22300%22%20width%3D%2222%22%20height%3D%2230%22%20rx%3D%223%22/%3E%3Crect%20x%3D%22253%22%20y%3D%22245%22%20width%3D%2222%22%20height%3D%2230%22%20rx%3D%223%22/%3E%3Crect%20x%3D%22253%22%20y%3D%22300%22%20width%3D%2222%22%20height%3D%2230%22%20rx%3D%223%22/%3E%3Crect%20x%3D%22298%22%20y%3D%22245%22%20width%3D%2222%22%20height%3D%2230%22%20rx%3D%223%22/%3E%3Crect%20x%3D%22298%22%20y%3D%22300%22%20width%3D%2222%22%20height%3D%2230%22%20rx%3D%223%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23cfc6b4%22%3E%3Crect%20x%3D%22165%22%20y%3D%22240%22%20width%3D%2210%22%20height%3D%22110%22/%3E%3Crect%20x%3D%22188%22%20y%3D%22240%22%20width%3D%2210%22%20height%3D%22110%22/%3E%3Crect%20x%3D%22212%22%20y%3D%22240%22%20width%3D%2210%22%20height%3D%22110%22/%3E%3Crect%20x%3D%22235%22%20y%3D%22240%22%20width%3D%2210%22%20height%3D%22110%22/%3E%3C/g%3E%3Crect%20x%3D%2240%22%20y%3D%22350%22%20width%3D%22320%22%20height%3D%2214%22%20fill%3D%22%23cfc6b4%22/%3E%3Cg%20fill%3D%22%2357b884%22%3E%3Ccircle%20cx%3D%2235%22%20cy%3D%22325%22%20r%3D%2230%22/%3E%3Ccircle%20cx%3D%22370%22%20cy%3D%22325%22%20r%3D%2230%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat,linear-gradient(160deg,#16382e,#2a7f9e)}
+@media (max-width:780px){#login{max-width:360px;padding:30px}#login::before{display:none}}
+/* Full screen login */
+#login{position:fixed;inset:0;width:100%;max-width:none;min-height:0;margin:0;padding:24px 10vw 24px 60vw;display:flex;flex-direction:column;justify-content:center;background:#fff;border:0;border-radius:0;box-shadow:none;overflow:auto}
+#login::before{box-sizing:border-box;position:fixed;width:50%;font-size:28px;background-size:cover,85% auto,cover}
+#login h2{font-size:40px;margin:0}
+#login input,#login button{flex-shrink:0;padding:13px}
+@media (max-width:780px){#login{padding:30px}}
+/* Picture on the right */
+@media (min-width:781px){#login{padding:24px 60vw 24px 10vw}#login::before{left:auto;right:0}}
+/* Theme coloured text */
+body{color:#24485a}
+#login h2,h1{color:#1f7a5c;background:linear-gradient(90deg,#1f7a5c,#2a6f9e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;width:fit-content}
+#login p{color:#2a6f9e;font-weight:600}
+th{color:#14665a}
+</style>
+</head>
+<body>
+<form id="login">
+  <h2>UAMS</h2><p>University Academic Management</p>
+  <input name="username" placeholder="Username" required>
+  <input name="password" type="password" placeholder="Password" required>
+  <button>Sign in</button>
+</form>
+<div id="app"><aside><h2>UAMS</h2><p id="who"></p><nav id="nav"></nav><button id="out" data-icon="🚪">Log out</button></aside><main id="main"></main></div>
+<div id="msg"></div>
+<script>
+const $ = s => document.querySelector(s);
+let user, token;
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function say(text) { const m = $('#msg'); m.textContent = text; m.style.display = 'block'; setTimeout(() => m.style.display = 'none', 3500); }
+async function api(path, method = 'GET', body) {
+  const r = await fetch('/api/' + path, { method, body: body && JSON.stringify(body),
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token } });
+  const data = await r.json();
+  if (!r.ok) { say(data.error); throw new Error(data.error); }
+  return data;
+}
+const nice = k => k.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, c => c.toUpperCase());
+const table = (rows, action) => {
+  if (!rows.length) return '<p>No records yet.</p>';
+  const keys = Object.keys(rows[0]);
+  return '<input class="search" placeholder="Search..."><table><tr>' + keys.map(k => '<th>' + esc(nice(k))).join('') + (action ? '<th>Action' : '') + '</tr>' +
+    rows.map(r => '<tr>' + keys.map(k => '<td>' + esc(/Date$|^at$/.test(k) && r[k] ? String(r[k]).slice(0, 10) : r[k])).join('') +
+    (action ? '<td>' + action(r) : '') + '</tr>').join('') + '</table>';
+};
+const input = (name, label, type = 'text') => `<input name="${name}" type="${type}" placeholder="${label}" title="${label}" required>`;
+const select = (name, label, rows, id, text) => `<select name="${name}" required><option value="">${label}</option>` +
+  rows.map(r => `<option value="${esc(r[id])}">${esc(text(r))}</option>`).join('') + '</select>';
+const form = (path, inner, btn) => `<form class="add" data-path="${path}">${inner}<button>${btn}</button></form>`;
+const isAdmin = () => user.role === 'Admin';
+const act = (label, path, ask) => `<button data-act="${path}" ${ask ? 'data-ask="' + ask + '"' : ''}>${label}</button>`;
+
+const pages = {
+  Dashboard: async () => {
+    const d = await api('dashboard');
+    return '<div class="cards">' + Object.entries(d).map(([k, v]) => `<div class="card">${esc(nice(k))}<b>${esc(v)}</b></div>`).join('') + '</div>';
+  },
+  Students: async () => {
+    const p = await api('programs');
+    return form('students', select('programId', 'Program', p, 'ProgramID', r => r.ProgramName) + input('regNo', 'Reg No') +
+      input('fullName', 'Full name') + input('email', 'Email', 'email') + input('dateOfBirth', 'Date of birth', 'date'), 'Add student') +
+      table(await api('students'));
+  },
+  Instructors: async () => {
+    const d = await api('departments');
+    return form('instructors', select('departmentId', 'Department', d, 'DepartmentID', r => r.DeptName) +
+      input('fullName', 'Full name') + input('email', 'Email', 'email'), 'Add instructor') + table(await api('instructors'));
+  },
+  Courses: async () => {
+    let html = '';
+    if (isAdmin()) html = form('courses', select('departmentId', 'Department', await api('departments'), 'DepartmentID', r => r.DeptName) +
+      input('courseCode', 'Code') + input('courseName', 'Course name') + input('creditHours', 'Credit hours', 'number'), 'Add course');
+    return html + table(await api('courses'));
+  },
+  Sections: async () => {
+    let html = '';
+    if (isAdmin()) {
+      const [c, s, i] = await Promise.all([api('courses'), api('semesters'), api('instructors')]);
+      html = form('sections', select('courseId', 'Course', c, 'CourseID', r => r.CourseName) +
+        select('semesterId', 'Semester', s, 'SemesterID', r => r.SemesterName) +
+        select('instructorId', 'Instructor', i, 'InstructorID', r => r.FullName) +
+        input('sectionName', 'Section') + input('capacity', 'Capacity', 'number'), 'Add section');
+    }
+    return html + table(await api('sections'), isAdmin() && (r => act('Set capacity', `sections/${r.SectionID}/capacity`, 'New capacity')));
+  },
+  Enrollments: async () => {
+    let html = '';
+    if (isAdmin()) {
+      const [st, sec] = await Promise.all([api('students'), api('sections')]);
+      html = form('enrollments', select('studentId', 'Student', st, 'StudentID', r => r.RegNo + ' ' + r.FullName) +
+        select('sectionId', 'Section', sec, 'SectionID', r => `${r.CourseCode} ${r.SectionName} (${r.SemesterName})`), 'Enroll');
+    }
+    return html + table(await api('enrollments'), isAdmin() && (r => r.Status === 'Enrolled' ? act('Drop', `enrollments/${r.EnrollmentID}/drop`) : ''));
+  },
+  Results: async () => {
+    let html = '';
+    if (user.role !== 'Student') {
+      const [as, sec, en] = await Promise.all([api('assessments'), api('sections'), api('enrollments')]);
+      const find = id => sec.find(s => s.SectionID === id) || {};
+      html = form('results', select('assessmentId', 'Assessment', as, 'AssessmentID',
+          r => `${find(r.SectionID).CourseCode} - ${r.Title} (max ${r.MaxMarks})`) +
+        select('enrollmentId', 'Student', en, 'EnrollmentID', r => `${r.RegNo} ${r.FullName} - ${r.CourseCode}`) +
+        input('marks', 'Marks', 'number'), 'Save result');
+    }
+    return html + table(await api('results'));
+  },
+  Attendance: async () => {
+    let html = '';
+    if (user.role !== 'Student') {
+      const en = (await api('enrollments')).filter(r => r.Status === 'Enrolled');
+      html = form('attendance', select('enrollmentId', 'Student', en, 'EnrollmentID', r => `${r.RegNo} ${r.FullName} - ${r.CourseCode}`) +
+        input('classDate', 'Class date', 'date') +
+        '<select name="status"><option>Present</option><option>Absent</option><option>Late</option></select>', 'Mark attendance');
+    }
+    return html + table(await api('attendance'));
+  },
+  Assessments: async () => {
+    const [as, sec] = await Promise.all([api('assessments'), api('sections')]);
+    const name = id => { const s = sec.find(x => x.SectionID === id) || {}; return `${s.CourseCode} ${s.SectionName} (${s.SemesterName})`; };
+    return form('assessments', select('sectionId', 'Section', sec, 'SectionID', r => name(r.SectionID)) + input('title', 'Title') +
+      '<select name="type"><option>Quiz</option><option>Assignment</option><option>Mid</option><option>Final</option><option>Lab</option></select>' +
+      input('maxMarks', 'Max marks', 'number') + input('weightage', 'Weightage %', 'number'), 'Add assessment') +
+      table(as.map(a => ({ Section: name(a.SectionID), Title: a.Title, MaxMarks: a.MaxMarks })));
+  },
+  Fees: async () => table(await api('fees'), isAdmin() && (r => r.Status === 'Unpaid' ? act('Mark paid', `fees/${r.FeeID}/pay`) : '')),
+  Users: async () => {
+    const [st, ins] = await Promise.all([api('students'), api('instructors')]);
+    const people = [...st.map(s => ({ id: s.StudentID, t: 'Student: ' + s.FullName })),
+                    ...ins.map(i => ({ id: i.InstructorID, t: 'Instructor: ' + i.FullName }))];
+    return form('users', input('username', 'Username') + input('password', 'Password (8+)', 'password') +
+      '<select name="role"><option>Student</option><option>Instructor</option><option>Admin</option></select>' +
+      select('personId', 'Linked person', people, 'id', r => r.t).replace(' required', ''), 'Create user') + table(await api('users'));
+  },
+  Activity: async () => table(await api('activity'))
+};
+const menu = {
+  Admin: ['Dashboard', 'Students', 'Instructors', 'Courses', 'Sections', 'Enrollments', 'Attendance', 'Assessments', 'Results', 'Fees', 'Users', 'Activity'],
+  Instructor: ['Sections', 'Enrollments', 'Attendance', 'Assessments', 'Results', 'Courses'],
+  Student: ['Enrollments', 'Attendance', 'Results', 'Fees', 'Courses']
+};
+const icons = { Dashboard: '🏠', Students: '🎓', Instructors: '👩‍🏫', Courses: '📚', Sections: '🗂️', Enrollments: '📝',
+  Attendance: '📅', Assessments: '🧪', Results: '📊', Fees: '💳', Users: '👥', Activity: '🕒' };
+let current;
+async function show(name) {
+  current = name;
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.textContent === name));
+  const html = await pages[name]();
+  if (current === name) $('#main').innerHTML = `<h1>${name}</h1>${html}`;
+}
+function start() {
+  $('#login').style.display = 'none';
+  $('#app').style.display = 'flex';
+  $('#who').textContent = user.name + ' (' + user.role + ')';
+  $('#nav').innerHTML = menu[user.role].map(p => `<button data-icon="${icons[p]}">${p}</button>`).join('');
+  show(menu[user.role][0]);
+}
+$('#login').onsubmit = async e => {
+  e.preventDefault();
+  const d = await api('login', 'POST', Object.fromEntries(new FormData(e.target)));
+  ({ token, user } = d);
+  sessionStorage.setItem('uams', JSON.stringify(d));
+  e.target.reset();
+  start();
+};
+$('#nav').onclick = e => { if (e.target.tagName === 'BUTTON') show(e.target.textContent); };
+$('#out').onclick = () => { sessionStorage.removeItem('uams'); location.reload(); };
+$('#main').onsubmit = async e => {
+  e.preventDefault();
+  await api(e.target.dataset.path, 'POST', Object.fromEntries(new FormData(e.target)));
+  say('Saved');
+  show(current);
+};
+$('#main').oninput = e => {
+  if (e.target.className !== 'search') return;
+  const q = e.target.value.toLowerCase();
+  e.target.nextElementSibling.querySelectorAll('tr').forEach((tr, i) => { if (i) tr.hidden = !tr.textContent.toLowerCase().includes(q); });
+};
+$('#main').onclick = async e => {
+  const { act: path, ask } = e.target.dataset;
+  if (!path) return;
+  let body = {};
+  if (ask) { const v = prompt(ask); if (!v) return; body = { capacity: v }; }
+  else if (!confirm('Are you sure?')) return;
+  await api(path, 'PATCH', body);
+  say('Updated');
+  show(current);
+};
+const saved = sessionStorage.getItem('uams');
+if (saved) { ({ token, user } = JSON.parse(saved)); start(); }
+</script>
+</body>
+</html>
